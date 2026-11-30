@@ -243,4 +243,56 @@ mod tests {
         assert_eq!(loaded.active, "neon");
         assert!(LiveMediaConfig::load(&dir.path().join("missing.toml")).is_err());
     }
+
+    #[test]
+    fn test_apply_rejects_invalid_config_aaa() {
+        // Arrange
+        let dir = tempfile::tempdir().unwrap();
+        let mut c = LiveMediaConfig::default();
+        c.wallpapers.clear();
+        // Act / Assert
+        assert!(c.apply(&dir.path().join("cfg")).is_err());
+    }
+
+    #[test]
+    fn test_to_toml_contains_active_name_aaa() {
+        // Arrange
+        let c = cfg();
+        // Act
+        let t = c.to_toml().unwrap();
+        // Assert
+        assert!(t.contains("neon"));
+        assert!(t.contains("abs"));
+    }
+
+    #[test]
+    fn test_active_wallpaper_none_for_unknown_aaa() {
+        // Arrange
+        let mut c = cfg();
+        c.active = "ghost".into();
+        // Act / Assert
+        assert!(c.active_wallpaper().is_none());
+    }
+
+    #[test]
+    fn test_default_config_dir_is_sigmaos_aaa() {
+        // Arrange / Act
+        let d = default_config_dir().expect("project dirs available");
+        // Assert
+        assert!(d.to_string_lossy().contains("sigmaos"));
+    }
+
+    #[test]
+    fn test_playback_volume_preserved_roundtrip_aaa() {
+        // Arrange
+        let c = cfg();
+        // Act
+        let toml = c.to_toml().unwrap();
+        let back: LiveMediaConfig = toml::from_str(&toml).unwrap();
+        // Assert
+        let neon = back.wallpapers.iter().find(|w| w.name == "neon").unwrap();
+        assert_eq!(neon.playback.as_ref().unwrap().volume, 50);
+        assert!(neon.playback.as_ref().unwrap().pause_on_battery);
+    }
+
 }
