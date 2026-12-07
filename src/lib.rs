@@ -143,7 +143,11 @@ impl LiveMediaConfig {
 impl Default for LiveMediaConfig {
     fn default() -> Self {
         Self {
-            wallpapers_dir: PathBuf::from("~/.local/share/sigmaos/wallpapers"),
+            wallpapers_dir: std::env::var_os("XDG_DATA_HOME")
+                .map(PathBuf::from)
+                .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".local/share")))
+                .unwrap_or_else(|| PathBuf::from("/tmp/.local/share"))
+                .join("sigmaos/wallpapers"),
             active: "default".into(),
             wallpapers: vec![Wallpaper {
                 name: "default".into(),
@@ -294,5 +298,4 @@ mod tests {
         assert_eq!(neon.playback.as_ref().unwrap().volume, 50);
         assert!(neon.playback.as_ref().unwrap().pause_on_battery);
     }
-
 }
