@@ -1,6 +1,6 @@
 ---
 name: sigmaos-live-media-maintenance
-description: Maintain SigmaOS-live-media (sigmaos): Maintain SigmaOS-live-media implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-live-media (sigmaos): Maintain SigmaOS-live-media implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-live-media Maintenance & Parity Skill
