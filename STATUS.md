@@ -57,6 +57,20 @@ Architectural and reliability patterns inspired by mature open-source components
 
 - [ ] Maintain `cargo test` / CI green status and keep `COMPONENT.toml` & `wiki/` synced with fleet changes.
 
+### 4.1a Debian-Edition Readiness (Debian/Mint-inspired gates)
+
+Live media creation for the Debian edition rides on `SigmaOS-ISO` artifacts
++ `dd`/`cp`-style imaging. This component's role:
+
+- [ ] Define the supported write targets (USB, SD, optical) and verify
+      checksum/signature of the ISO before write (Debian `dd`-guide parity).
+- [ ] Support hybrid ISO layout verification (BIOS+UEFI El Torito) so media
+      boots on both firmware types.
+- [ ] Guard destructive writes: `--dry-run` default, explicit device
+      confirmation, refuse mounted/root disks.
+- [ ] Document persistence expectations (none on live media; persistence
+      partition optional per Debian live docs).
+
 ### 4.2 Architecture & Feature Roadmap (Developer Tools, CLI, VCS, Testing & Documentation)
 
 1. Standardize `--json` + human CLI output, deterministic exit codes, and streaming zero-alloc I/O (ripgrep/git-cliff pattern).
