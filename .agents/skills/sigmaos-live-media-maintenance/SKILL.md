@@ -45,12 +45,10 @@ Use this skill whenever modifying `SigmaOS-live-media` code, tests, manifests, o
 ### 3.2 Component-Specific Rules
 
 ### Component-Specific Rules
-- Verify ISO SHA-256 + GPG signature before any write to removable media.
-- Support hybrid ISO layout (BIOS+UEFI El Torito); refuse non-hybrid or
-  corrupted images.
-- All writes behind `--dry-run` default + explicit device confirmation;
-  refuse mounted filesystems and the root/system disk.
-- Document Debian/Mint-style media-creation steps in `wiki/`.
+- Keep `COMPONENT.toml` truthful (`description`, `provides`, `depends_on`) and run `make verify` in `sigmaos-work/SigmaOS/` when `[contract]` fields change.
+- Load the domain skill matching this component's area (see §7) and treat the gates in `STATUS.md` §4.1/§4.1a as the definition of done.
+- On the Debian edition, prefer apt/dpkg semantics, `--dry-run`-first destructive ops, UEFI+BIOS coverage, and preseed parity; on the Arch track, pacman/libalpm equivalents.
+
 
 ### 3.3 Build & Test Commands
 
