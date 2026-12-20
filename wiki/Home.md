@@ -1,6 +1,6 @@
 # SigmaOS-live-media
 
-SigmaOS -live-media component.
+see docs/FUTURE_PLAN_DISTROS.md in the main.
 
 ## Overview
 
