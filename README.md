@@ -1,29 +1,66 @@
 # SigmaOS-live-media
 
-SigmaOS component: **live-media** — see docs/FUTURE_PLAN_DISTROS.md in the main
-SigmaOS repository for rationale.
+Animated live wallpaper / dynamic background manager for the SigmaOS
+desktop. Declarative TOML configuration, atomic apply, and automatic
+pause on battery saver.
 
-## Structure
+- **Category:** Desktop
+- **Kind:** component
+- **Language:** Rust
+- **License:** GPL-3.0-or-later
 
-- `src/lib.rs` — library implementation
-- `src/main.rs` — CLI entry point
-- `docs/` — architecture, principles, testing, security docs
+## What it does
 
-## License
+- Manages animated wallpapers in four kinds: `video` (mpvpaper-style
+  playback), `shader` (GLSL), `sequence` (image-sequence directory), and
+  `image` (static fallback)
+- Per-wallpaper playback options including `pause_on_battery`
+- `apply` writes the resolved config atomically (temp file + rename) to
+  the user config dir — a bad config never leaves a half-written file
+- `validate`/`list`/`default` subcommands for scripting and debugging
 
-GPL-3.0-or-later
-## Documentation
+## Configuration
 
-Wiki documentation is available in the SigmaOS Wiki Staging repository:
+Config lives at `$XDG_CONFIG_HOME/sigmaos/live-media.toml`
+(`~/.config/sigmaos/live-media.toml` by default), e.g.:
 
-- [SigmaOS Wiki Staging](https://github.com/AaryanSinghChauhan09/sigmaos-wiki-staging#SigmaOS-live-media) - Full Wiki documentation for all SigmaOS components
+```toml
+wallpapers_dir = "/usr/share/sigmaos/wallpapers"
+active = "neon"
+
+[[wallpapers]]
+name = "neon"
+kind = "video"
+path = "neon.mp4"          # relative to wallpapers_dir, or absolute
+
+[wallpapers.playback]
+loop_media = true
+volume = 0
+pause_on_battery = true
+```
+
+## Usage
+
+```sh
+cargo build --release
+
+sigmaos-live-media validate [--file path]   # check a config file
+sigmaos-live-media list     [--file path]   # list known wallpapers
+sigmaos-live-media default                     # print default config as TOML
+sigmaos-live-media apply    [--file path]   # atomically apply to config dir
+```
+
+## Build & Test
+
+```sh
+cargo build
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
+```
 
 ## See Also
 
-Related SigmaOS **sigmaos** repositories:
-
-- [SigmaOS-aether](https://github.com/AaryanSinghChauhan09/SigmaOS-aether) — SigmaOS-aether
-- [SigmaOS-aether.nvim](https://github.com/AaryanSinghChauhan09/SigmaOS-aether.nvim) — SigmaOS-aether.nvim
-- [SigmaOS-amiga-screensaver](https://github.com/AaryanSinghChauhan09/SigmaOS-amiga-screensaver) — SigmaOS-amiga-screensaver
-- [SigmaOS-app-env](https://github.com/AaryanSinghChauhan09/SigmaOS-app-env) — SigmaOS-app-env
-- [SigmaOS-archs](https://github.com/AaryanSinghChauhan09/SigmaOS-archs) — SigmaOS-archs
+- [SigmaOS-theme](https://github.com/AaryanSinghChauhan09/SigmaOS-theme) — desktop theming
+- [SigmaOS-wallpaper](https://github.com/AaryanSinghChauhan09/SigmaOS-wallpaper) — wallpaper assets/management
+- [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — shipping desktop image
