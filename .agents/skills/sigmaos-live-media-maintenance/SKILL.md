@@ -45,8 +45,12 @@ Use this skill whenever modifying `SigmaOS-live-media` code, tests, manifests, o
 ### 3.2 Component-Specific Rules
 
 ### Component-Specific Rules
-<Add domain-specific rules for this component's area of operation.>
-
+- Verify ISO SHA-256 + GPG signature before any write to removable media.
+- Support hybrid ISO layout (BIOS+UEFI El Torito); refuse non-hybrid or
+  corrupted images.
+- All writes behind `--dry-run` default + explicit device confirmation;
+  refuse mounted filesystems and the root/system disk.
+- Document Debian/Mint-style media-creation steps in `wiki/`.
 
 ### 3.3 Build & Test Commands
 
