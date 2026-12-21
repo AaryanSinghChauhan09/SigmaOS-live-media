@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-live-media
 - **Description:** see docs/FUTURE_PLAN_DISTROS.md in the main
-- **Implementation:** Rust crate — 2 source file(s), ~378 LOC
+- **Implementation:** Rust — 3 source file(s), ~418 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs(component): replace templated COMPONENT.toml description with real component description (2026-12-20)
+- **Last commit:** docs(skill): fill maintenance status from STATUS.md + README touch-ups (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
