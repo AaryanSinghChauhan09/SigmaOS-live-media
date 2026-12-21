@@ -1,6 +1,6 @@
 # SigmaOS-live-media Component Wiki
 
-SigmaOS SigmaOS-live-media component
+Live-media session manager — wallpaper/theme state load, validate, apply, TOML serialization
 
 ## Overview
 
