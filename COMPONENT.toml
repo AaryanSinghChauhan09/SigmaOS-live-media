@@ -1,6 +1,6 @@
 [component]
 name = "live-media"
-description = "see docs/FUTURE_PLAN_DISTROS.md in the main"
+description = "Live-media session manager — wallpaper/theme state load, validate, apply, TOML serialization"
 id = "sigmaos-live-media"
 kind = "component"
 license = "GPL-3.0-or-later"
