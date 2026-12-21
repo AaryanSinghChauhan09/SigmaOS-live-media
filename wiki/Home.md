@@ -4,7 +4,7 @@ see docs/FUTURE_PLAN_DISTROS.md in the main.
 
 ## Overview
 
-`SigmaOS-live-media` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-live-media` — Live-media session manager — wallpaper/theme state load, validate, apply, TOML serialization. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
