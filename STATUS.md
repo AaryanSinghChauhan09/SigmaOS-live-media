@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS -live-media component
+- **Description:** Live-media session manager — wallpaper/theme state load, validate, apply, TOML serialization
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `live-media` · Version `0.1.0` · Kind `component` · Category `sigmaos`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
