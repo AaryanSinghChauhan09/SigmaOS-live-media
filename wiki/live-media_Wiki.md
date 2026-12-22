@@ -6,7 +6,7 @@ Live-media session manager — wallpaper/theme state load, validate, apply, TOML
 
 SigmaOS-live-media is a SigmaOS component. **Kind:** component · **Category:** sigmaos
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-live-media`
 
 **Depends on:** (none)
 
