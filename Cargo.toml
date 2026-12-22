@@ -3,7 +3,7 @@ name = "sigmaos-live-media"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS live wallpaper / animated background manager"
+description = "Live-media session manager — wallpaper/theme state load, validate, apply, TOML serialization"
 
 [dependencies]
 serde = { version = "1.0", features = ["derive"] }
