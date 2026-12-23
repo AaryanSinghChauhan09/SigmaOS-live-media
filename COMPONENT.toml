@@ -1,5 +1,5 @@
 [component]
-name = "live-media"
+name = "SigmaOS-live-media"
 description = "Live-media session manager — wallpaper/theme state load, validate, apply, TOML serialization"
 id = "sigmaos-live-media"
 kind = "component"
